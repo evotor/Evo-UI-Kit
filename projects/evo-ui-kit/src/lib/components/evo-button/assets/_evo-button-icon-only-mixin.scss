@@ -1,7 +1,7 @@
 @import 'evo-button.functions';
 
 @mixin evo-button-icon-only() {
-     &:has(evo-icon):has(#{get-block-selector()}__label:empty) {
+    &:has(evo-icon):has(#{get-block-selector()}__label:empty) {
         @content;
     }
 }
