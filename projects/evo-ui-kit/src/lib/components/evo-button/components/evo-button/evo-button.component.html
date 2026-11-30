@@ -1,6 +1,7 @@
 <div class="evo-button" [evoUiClass]="buttonClasses">
     <span class="evo-button__content" [ngStyle]="buttonStyles">
-        <ng-content></ng-content>
+        <ng-content select="evo-icon, [evo-icon-button]"></ng-content>
+        <span class="evo-button__label"><ng-content></ng-content></span>
     </span>
-    <evo-circular-loader class="evo-button__loader" *ngIf="isLoading"></evo-circular-loader>
+    <evo-circular-loader *ngIf="isLoading" class="evo-button__loader"></evo-circular-loader>
 </div>

@@ -29,4 +29,11 @@ export const EVO_BUTTON_THEMES_MAP: Map<EvoButtonTheme, EvoButtonThemeParams> = 
             isOutline: false,
         },
     ],
+    [
+        'rectangle-solid',
+        {
+            shape: 'rectangle',
+            isOutline: false,
+        },
+    ],
 ]);
