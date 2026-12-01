@@ -1,4 +1,5 @@
 @use 'sass:list';
+@use 'sass:string';
 @use 'evo-button.variables' as evo-button-variables;
 
 /**
@@ -33,3 +34,9 @@
 
     @return #{$parent-selector}_color_#{$color};
 }
+
+// get evo-button block name
+@function get-block-selector() {
+    @return string.unquote('.#{evo-button-variables.$evo-button-block}');
+}
+

@@ -1,26 +1,73 @@
 @import '../../../styles/mixins';
 @import 'evo-button.functions';
+@import 'evo-button-icon-with-text-mixin';
+@import 'evo-button-icon-only-mixin';
 
 @mixin evo-button-sizes-shapes() {
     // ROUNDED
 
     &#{get-size-selector(small)}#{get-shape-selector(rounded)} {
+        --inner-padding-left: 16px;
+        --inner-padding-right: 16px;
+
         height: 32px;
-        padding: 0 16px;
+
         @include evo-text-button(b3);
+
+        @include evo-button-icon-with-text {
+            --inner-padding-left: 8px;
+            --inner-padding-right: 12px;
+            --inner-content-gap: 6px;
+
+            height: 40px;
+        }
+
+        @include evo-button-icon-only {
+            height: 40px;
+        }
     }
 
     &#{get-size-selector(normal)}#{get-shape-selector(rounded)} {
+        --inner-padding-left: 24px;
+        --inner-padding-right: 24px;
+
         height: 40px;
-        padding: 0 24px;
+
         @include evo-text-button(b2);
+
+        @include evo-button-icon-with-text {
+            --inner-padding-left: 16px;
+            --inner-content-gap: 8px;
+        }
+
+        @include evo-button-icon-only() {
+            --inner-padding-left: 16px;
+            --inner-padding-right: 16px;
+        }
     }
 
     &#{get-size-selector(large)}#{get-shape-selector(rounded)} {
+        --inner-padding-left: 40px;
+        --inner-padding-right: 40px;
+
         height: 56px;
-        padding: 0 40px;
 
         @include evo-text-button(b1);
+
+        @include evo-button-icon-with-text {
+            --inner-padding-left: 16px;
+            --inner-padding-right: 24px;
+            --inner-content-gap: 8px;
+
+            height: 40px;
+        }
+
+        @include evo-button-icon-only {
+            --inner-padding-left: 16px;
+            --inner-padding-right: 16px;
+
+            height: 40px;
+        }
     }
 
     // RECTANGLE
@@ -29,7 +76,11 @@
     &#{get-size-selector(small)}#{get-shape-selector(rectangle)},
     &#{get-size-selector(normal)}#{get-shape-selector(rectangle)},
     &#{get-size-selector(large)}#{get-shape-selector(rectangle)} {
+        --inner-padding-left: 12px;
+        --inner-padding-right: 12px;
+
         height: 32px;
+
         @include evo-text-paragraph(p4);
     }
 
@@ -39,7 +90,25 @@
     &#{get-size-selector(small)}#{get-shape-selector(semi-rectangle)},
     &#{get-size-selector(normal)}#{get-shape-selector(semi-rectangle)},
     &#{get-size-selector(large)}#{get-shape-selector(semi-rectangle)} {
+        --inner-padding-left: 8px;
+        --inner-padding-right: 8px;
+
         height: 24px;
+
         @include evo-text-caption(c3);
+    }
+
+    // RECTANGLE-SOLID
+    // have one-size styles for now
+
+    &#{get-size-selector(small)}#{get-shape-selector(rectangle-solid)},
+    &#{get-size-selector(normal)}#{get-shape-selector(rectangle-solid)},
+    &#{get-size-selector(large)}#{get-shape-selector(rectangle-solid)} {
+        --inner-padding-left: 12px;
+        --inner-padding-right: 12px;
+
+        height: 32px;
+
+        @include evo-text-paragraph(p4);
     }
 }

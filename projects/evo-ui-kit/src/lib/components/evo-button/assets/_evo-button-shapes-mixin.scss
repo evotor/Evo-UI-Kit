@@ -11,15 +11,19 @@
     }
     &#{get-shape-selector(rectangle)} {
         border-radius: 4px;
-        padding: 0 12px;
         font-weight: 600;
         font-family: var(--evo-font);
         text-transform: unset;
     }
     &#{get-shape-selector(semi-rectangle)} {
         border-radius: 8px;
-        padding: 0 8px;
         font-weight: 700;
+        font-family: var(--evo-font);
+        text-transform: unset;
+    }
+    &#{get-shape-selector(rectangle-solid)} {
+        border-radius: 8px;
+        font-weight: 600;
         font-family: var(--evo-font);
         text-transform: unset;
     }
