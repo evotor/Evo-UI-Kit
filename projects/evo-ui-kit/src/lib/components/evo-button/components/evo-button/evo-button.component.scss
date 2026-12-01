@@ -4,6 +4,8 @@
 @import '../../assets/evo-button-custom-color-mixin';
 @import '../../assets/evo-button-sizes-shapes-mixin';
 @import '../../assets/evo-button-color-shape-crutches-mixin';
+@import '../../assets/evo-button-icon-only-mixin';
+@import '../../assets/evo-button-icon-with-text-mixin';
 
 :host {
     display: inline-block;
@@ -39,11 +41,15 @@
     --inner-background-color: var(--inner-button-primary-color);
     --inner-border-color: var(--inner-button-primary-color);
 
+    --inner-padding-left: 24px;
+    --inner-padding-right: 24px;
+    --inner-content-gap: 0px;
+
     display: flex;
     justify-content: center;
     align-items: center;
     height: 40px;
-    padding: 0 24px;
+    padding: 0 var(--inner-padding-right) 0 var(--inner-padding-left);
     font-size: 16px;
     line-height: 1;
     white-space: nowrap;
@@ -64,6 +70,7 @@
         position: relative;
         display: flex;
         flex-flow: row nowrap;
+        gap: var(--inner-content-gap);
         align-items: center;
         overflow: var(--evo-button-overflow);
         z-index: 3;

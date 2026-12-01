@@ -16,6 +16,7 @@ const EVO_BUTTON_THEMES_LIST: EvoButtonTheme[] = [
     'rounded-outline',
     'rectangle-outline',
     'semi-rectangle-solid',
+    'rectangle-solid',
 ];
 const EVO_BUTTON_SIZES_LIST: EvoButtonSize[] = ['normal', 'small', 'large'];
 

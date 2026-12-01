@@ -1,6 +1,7 @@
 <div class="evo-button" [evoUiClass]="buttonClasses">
     <span class="evo-button__content" [ngStyle]="buttonStyles">
-        <ng-content />
+        <ng-content select="evo-icon, [evoButtonIcon]" />
+        <span class="evo-button__label"><ng-content /></span>
     </span>
 
     @if (isLoading) {
