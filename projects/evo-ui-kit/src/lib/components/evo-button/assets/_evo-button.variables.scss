@@ -6,10 +6,12 @@ $evo-button-sizes: small, normal, large;
 /**
  * sync with EvoButtonShape type
  */
-$evo-button-shapes: rounded, rectangle, semi-rectangle;
+$evo-button-shapes: rounded, rectangle, semi-rectangle, rectangle-solid;
 
 /**
  * sync with EvoButtonColor type
  */
 // stylelint-disable color-named
 $evo-button-colors: secondary, success, bonus, link, error, white, primary, text, custom;
+
+$evo-button-block: 'evo-button';
