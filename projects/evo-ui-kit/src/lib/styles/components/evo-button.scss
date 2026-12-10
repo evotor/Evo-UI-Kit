@@ -11,10 +11,6 @@ $dot-size: 10px;
     height: 40px;
     padding: 0 24px;
     color: $color-white;
-    font-weight: 500;
-    font-size: 16px;
-    font-family: var(--evo-font-secondary);
-    line-height: 1;
     white-space: nowrap;
     text-align: center;
     text-transform: uppercase;
@@ -25,6 +21,8 @@ $dot-size: 10px;
     cursor: pointer;
     transition: background-color .3s, color .3s, border .3s;
     user-select: none;
+
+    @include evo-text-button(b2);
 
     &:hover {
         color: $color-white;
