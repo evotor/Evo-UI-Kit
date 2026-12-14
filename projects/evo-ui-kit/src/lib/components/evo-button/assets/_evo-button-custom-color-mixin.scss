@@ -1,5 +1,4 @@
 @import 'evo-button.functions';
-@import 'evo-button-icon-with-text';
 
 @mixin evo-button-custom-color() {
     $root: &;
@@ -32,8 +31,6 @@
     }
 
     &#{get-color-selector(custom)} {
-        @include icon-with-text($root) {
-            letter-spacing: 0;
-        }
+        --evo-button-letter-spacing: 0;
     }
 }

@@ -1,5 +1,0 @@
-@mixin icon-with-text($root) {
-    &:has(#{$root}__content evo-icon) {
-        @content;
-    }
-}
