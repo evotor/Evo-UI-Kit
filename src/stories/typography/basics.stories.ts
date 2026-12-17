@@ -120,7 +120,7 @@ gap: 24px;
     <div class="section">
         <div class="section__title">Side Menu</div>
 
-        <p class="evo-side-menu">evo-side-menu() = SIDE MENU NAME</p>
+        <div class="evo-text-paragraph evo-text-paragraph_p1">evo-side-menu() = <span class="evo-side-menu">SIDE MENU NAME</span></div>
     </div>
 </div>
     `,
