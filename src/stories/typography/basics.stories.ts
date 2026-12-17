@@ -116,6 +116,12 @@ gap: 24px;
 
         <p class="evo-text-tips">evo-text-tips() = Tips (in figma)</p>
     </div>
+    
+    <div class="section">
+        <div class="section__title">Side Menu</div>
+
+        <p class="evo-side-menu">evo-side-menu() = SIDE MENU NAME</p>
+    </div>
 </div>
     `,
 });

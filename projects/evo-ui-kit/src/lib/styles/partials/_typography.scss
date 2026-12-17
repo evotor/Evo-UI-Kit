@@ -133,3 +133,7 @@
         @include evo-text-button(b3);
     }
 }
+
+.evo-side-menu {
+    @include evo-side-menu();
+}
