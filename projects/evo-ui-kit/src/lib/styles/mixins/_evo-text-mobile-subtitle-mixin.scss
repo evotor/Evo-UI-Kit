@@ -1,0 +1,20 @@
+@use "sass:list";
+
+$evo-text-mobile-subtitle-styles: s1, s2;
+
+@mixin evo-text-mobile-subtitle($style) {
+    @if not list.index($evo-text-mobile-subtitle-styles, $style) {
+        @error "#{$style} is not a valid subtitle mobile style. Use one of #{$evo-text-mobile-subtitle-styles}";
+    }
+
+    font-family: var(--evo-font);
+    font-style: normal;
+    font-size: 16px;
+    line-height: 24px;
+
+    @if $style == s1 {
+        font-weight: 500;
+    } @else if $style == s2 {
+        font-weight: 700;
+    }
+}

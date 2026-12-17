@@ -72,6 +72,16 @@
     }
 }
 
+.evo-text-mobile-subtitle {
+    &_s1 {
+        @include evo-text-mobile-subtitle(s1);
+    }
+
+    &_s2 {
+        @include evo-text-mobile-subtitle(s2);
+    }
+}
+
 .evo-text-header {
     &_h1 {
         @include evo-text-header(h1);
