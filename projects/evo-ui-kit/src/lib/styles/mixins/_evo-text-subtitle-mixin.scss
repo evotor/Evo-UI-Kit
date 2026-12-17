@@ -5,6 +5,9 @@
 $evo-text-subtitle-styles: s1, s2;
 
 @mixin _inner-evo-text-subtitle($style) {
+    font-size: 18px;
+    line-height: 26px;
+
     @if $style == s1 {
         font-weight: 500;
     } @else if $style == s2 {
@@ -19,8 +22,6 @@ $evo-text-subtitle-styles: s1, s2;
 
     font-family: var(--evo-font);
     font-style: normal;
-    font-size: 18px;
-    line-height: 26px;
 
     @if $autoMobile {
         @include evo-text-mobile-subtitle($style);
