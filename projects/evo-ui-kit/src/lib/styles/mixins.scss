@@ -8,7 +8,9 @@
 @import './mixins/evo-text-paragraph-mixin';
 @import './mixins/evo-text-field-mixin';
 @import './mixins/evo-text-subtitle-mixin';
+@import './mixins/evo-text-mobile-subtitle-mixin';
 @import './mixins/evo-text-tips-mixin';
+@import './mixins/evo-side-menu-mixin';
 
 // @include clearfix();
 @mixin clearfix() {
@@ -48,7 +50,7 @@
 // @deprecated use evo-text-* mixins
 @mixin title {
     color: #333f48;
-    font-weight: 700;
+    font-weight: 800;
     font-family: var(--evo-font-secondary);
 }
 
