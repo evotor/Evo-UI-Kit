@@ -1,3 +1,88 @@
+# [6.27.0](https://github.com/evotor/Evo-UI-Kit/compare/v6.26.0...v6.27.0) (2026-11-20)
+
+
+### Bug Fixes
+
+* **typography:** clear code, typo ([e97396b](https://github.com/evotor/Evo-UI-Kit/commit/e97396b0fd35d1d1f9f530fa77a372cb1bae4601))
+
+
+### Features
+
+* **typography:** change main font ([44d4f08](https://github.com/evotor/Evo-UI-Kit/commit/44d4f080f114845a2676ae65694fbf2d67eb1b85))
+* **typography:** update mixins ([e933976](https://github.com/evotor/Evo-UI-Kit/commit/e933976da01494565a15fd0f399ea0f616b9b7f7))
+
+# [6.26.0](https://github.com/evotor/Evo-UI-Kit/compare/v6.25.0...v6.26.0) (2026-08-27)
+
+
+### Features
+
+* **evo-input:** add postfix, maxLength, and error visibility ([f5e1020](https://github.com/evotor/Evo-UI-Kit/commit/f5e1020b54e953172c91d549e986a9246cf92fd2)), closes [#1323](https://github.com/evotor/Evo-UI-Kit/issues/1323)
+
+# [6.25.0](https://github.com/evotor/Evo-UI-Kit/compare/v6.24.0...v6.25.0) (2026-06-25)
+
+
+### Features
+
+* **evo-scroll-strategies:** create reposition and close scroll strategies ([c5cd3dc](https://github.com/evotor/Evo-UI-Kit/commit/c5cd3dc130740d212071f7a13d0b7de216e33346))
+* **evo-scroll-strategies:** integrate strategies into tooltip and dropdown ([689c62b](https://github.com/evotor/Evo-UI-Kit/commit/689c62b33d671805b6677eb21b6a3da99729dfb9))
+* **evo-scroll-strategies:** reuse CDK reposition with per-anchor scroll observation ([660e1c1](https://github.com/evotor/Evo-UI-Kit/commit/660e1c108d082217824718171dd9b52e70b05388))
+
+# [6.24.0](https://github.com/evotor/Evo-UI-Kit/compare/v6.23.0...v6.24.0) (2026-04-20)
+
+
+### Features
+
+* **evo-control-error:** changed required field ([caae259](https://github.com/evotor/Evo-UI-Kit/commit/caae2598330b95ec3e1cc35e9016747e4d40bc91))
+* **evo-input:** made edits ([254ff3d](https://github.com/evotor/Evo-UI-Kit/commit/254ff3d12a60b2b46f8b76759c2a16fdc7bafd49))
+
+# [6.23.0](https://github.com/evotor/Evo-UI-Kit/compare/v6.22.5...v6.23.0) (2026-04-08)
+
+
+### Features
+
+* **icons:** migrate to evo-icons lib ([734152c](https://github.com/evotor/Evo-UI-Kit/commit/734152cf8d97e92f82f5aba8fb303b76c229827f))
+
+## [6.22.5](https://github.com/evotor/Evo-UI-Kit/compare/v6.22.4...v6.22.5) (2026-03-12)
+
+
+### Bug Fixes
+
+* **evo-datepicker:** set default value from control initial value ([3221784](https://github.com/evotor/Evo-UI-Kit/commit/32217840e19d0f97e509c10462ac427b4c02dd81))
+
+## [6.22.4](https://github.com/evotor/Evo-UI-Kit/compare/v6.22.3...v6.22.4) (2026-03-10)
+
+
+### Bug Fixes
+
+* **evo-datepicker:** use zone on events ([e1fea49](https://github.com/evotor/Evo-UI-Kit/commit/e1fea49b6d44018005c05ca91e6f68752870c34d))
+
+
+### Reverts
+
+* Revert "chore: turn off tg notifications" ([3bb3c67](https://github.com/evotor/Evo-UI-Kit/commit/3bb3c67e50d0f2d2dd234d92d7b5191212762bcb))
+
+## [6.22.3](https://github.com/evotor/Evo-UI-Kit/compare/v6.22.2...v6.22.3) (2026-03-09)
+
+
+### Bug Fixes
+
+* correct release branch ([577efa3](https://github.com/evotor/Evo-UI-Kit/commit/577efa37e1690340b4958f0a6906252353f05ced))
+
+## [6.22.2](https://github.com/evotor/Evo-UI-Kit/compare/v6.22.1...v6.22.2) (2026-02-03)
+
+
+### Bug Fixes
+
+* **icons:** add kuper logos ([35d99e1](https://github.com/evotor/Evo-UI-Kit/commit/35d99e1882fbb131042d7a2dd7f064bf38ed639f))
+
+## [6.22.1](https://github.com/evotor/Evo-UI-Kit/compare/v6.22.0...v6.22.1) (2026-02-03)
+
+
+### Bug Fixes
+
+* **evo-autocomplete:** fix change event ([a1dd5e6](https://github.com/evotor/Evo-UI-Kit/commit/a1dd5e619da599a7765cb24f44c444f700a07216))
+* **evo-autocomplete:** fix set and write value ([20663e1](https://github.com/evotor/Evo-UI-Kit/commit/20663e19ec0d64fd094ef4e2dac43875587f67e8))
+
 # [6.22.0](https://github.com/evotor/Evo-UI-Kit/compare/v6.21.0...v6.22.0) (2025-12-01)
 
 
