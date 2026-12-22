@@ -27,7 +27,8 @@
     align-items: center;
     height: var(--evo-input-height);
     color: $color-text;
-    font-weight: normal;
+    font-weight: 500;
+    letter-spacing: 0.3px;
     font-size: var(--evo-input-font-size);
     font-family: var(--evo-font);
     line-height: var(--evo-input-line-height);
