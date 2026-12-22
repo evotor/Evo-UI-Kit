@@ -1,14 +1,18 @@
 import {
+    AfterViewInit,
+    ChangeDetectionStrategy,
+    ChangeDetectorRef,
     Component,
     EventEmitter,
     forwardRef,
-    Input,
-    Output,
-    ChangeDetectionStrategy,
-    ChangeDetectorRef,
     Injector,
+    Input,
+    OnDestroy,
+    Output,
 } from '@angular/core';
 import {ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
+import {Subject} from 'rxjs';
+import {takeUntil} from 'rxjs/operators';
 import {EvoBaseControl} from '../../common/evo-base-control';
 import {EvoControlStates} from '../../common/evo-control-state-manager/evo-control-states.enum';
 import {EvoTextareaSize} from './types/evo-textarea-size';
@@ -26,7 +30,7 @@ import {EvoTextareaSize} from './types/evo-textarea-size';
     ],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class EvoTextareaComponent extends EvoBaseControl implements ControlValueAccessor {
+export class EvoTextareaComponent extends EvoBaseControl implements ControlValueAccessor, AfterViewInit, OnDestroy {
     @Input() size: EvoTextareaSize = 'normal';
     @Input() placeholder = '';
     @Input() rows = 3;
@@ -38,9 +42,7 @@ export class EvoTextareaComponent extends EvoBaseControl implements ControlValue
     private _focused = false;
     private _disabled = false;
 
-    constructor(protected injector: Injector, private readonly cdr: ChangeDetectorRef) {
-        super(injector);
-    }
+    private readonly _destroy$ = new Subject<void>();
 
     get textareaClasses(): {[cssClass: string]: boolean} {
         return {
@@ -50,6 +52,25 @@ export class EvoTextareaComponent extends EvoBaseControl implements ControlValue
             invalid: this.currentState[EvoControlStates.invalid],
             [`size_${this.size}`]: this.size !== 'normal',
         };
+    }
+
+    constructor(protected injector: Injector, private readonly cdr: ChangeDetectorRef) {
+        super(injector);
+    }
+
+    ngAfterViewInit(): void {
+        if (!this.control) {
+            return;
+        }
+
+        this.control.statusChanges
+            .pipe(takeUntil(this._destroy$))
+            .subscribe(() => this.cdr.markForCheck());
+    }
+
+    ngOnDestroy(): void {
+        this._destroy$.next();
+        this._destroy$.complete();
     }
 
     handleOnChange(event: Event): void {
