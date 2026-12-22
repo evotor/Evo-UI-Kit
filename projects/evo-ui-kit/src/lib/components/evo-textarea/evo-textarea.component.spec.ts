@@ -3,6 +3,7 @@ import {EvoTextareaComponent} from './index';
 import {FormControl} from '@angular/forms';
 import {EvoUiClassDirective} from '../../directives/';
 import {EvoControlErrorComponent} from '../evo-control-error';
+import {FormHelper} from '../../common/form-helper/form-helper';
 import {EvoTextareaSize} from './types/evo-textarea-size';
 import {Component, ViewChild} from '@angular/core';
 import {getElementByClassName, getElementBySelector} from '../../utils/testing';
@@ -29,10 +30,7 @@ class TestHostComponent {
     size: EvoTextareaSize = 'small';
     placeholder: string;
     autoFocus: boolean;
-    state = {
-        invalid: false,
-        valid: false,
-    };
+    state = undefined;
     errorsMessages = {required: 'Введите что-нибудь сюда, пожалуйста'};
 }
 
@@ -183,5 +181,14 @@ describe('EvoTextareaComponent', () => {
 
         component.handleOnChange(mockEvent);
         expect(spy).toHaveBeenCalledWith(testValue.trim());
+    });
+
+    it('should apply invalid modifier after FormHelper.validateControls', () => {
+        hostComponent.control.setErrors({required: true}, {emitEvent: false});
+        FormHelper.validateControls(hostComponent.control);
+
+        fixture.detectChanges();
+
+        expect(textareaEl.classList.contains('evo-textarea_invalid')).toBeTruthy();
     });
 });
