@@ -2,7 +2,10 @@
     <div
         class="evo-quantity__wrap"
         [ngClass]="wrapClasses"
-        (evoClickOutside)="onClickOutside()"
+        (keydown.enter)="finishManualMode('confirm', $event)"
+        (keydown.escape)="finishManualMode('cancel', $event)"
+        (focusout)="onFocusOut($event)"
+        (evoClickOutside)="finishManualMode('cancel')"
     >
         <div class="evo-quantity__control-wrap">
             <ng-container *ngIf="mode === InputMode.PER_BUTTONS">
@@ -12,6 +15,7 @@
                 -->
                 <button
                     *ngIf="control.value > min || !isDeletable"
+                    type="button"
                     class="evo-quantity__control"
                     [disabled]="control.value <= min || control.disabled"
                     (click)="onChangeValueByStepClick(-1 * step)"
@@ -20,6 +24,7 @@
                 </button>
                 <button
                     *ngIf="isDeletable && control.value <= min"
+                    type="button"
                     class="evo-quantity__control"
                     [disabled]="control.disabled"
                     (click)="onDeleteBtnClick()"
@@ -31,7 +36,6 @@
         <input
             #inputElement
             type="number"
-            step="1"
             class="evo-quantity__field"
             [class.evo-quantity__field_error]="control.invalid"
             [class.evo-quantity__field_disabled]="control.disabled"
@@ -39,11 +43,13 @@
             [formControl]="control"
             [min]="min"
             [max]="max"
+            [step]="step"
             (focus)="onInputFocus()"
         />
         <div class="evo-quantity__control-wrap">
             <button
                 *ngIf="mode === InputMode.PER_BUTTONS"
+                type="button"
                 class="evo-quantity__control"
                 [disabled]="control.value >= max || control.disabled"
                 (click)="onChangeValueByStepClick(step)"
@@ -53,8 +59,11 @@
 
             <button
                 *ngIf="mode === InputMode.MANUAL"
+                type="button"
                 class="evo-quantity__control"
-                (click)="onFinishManualModeBtnClick()"
+                [disabled]="control.disabled"
+                (mousedown)="$event.preventDefault()"
+                (click)="finishManualMode('confirm')"
             >
                 <evo-icon shape="check-rounded" class="evo-quantity__control-icon"></evo-icon>
             </button>

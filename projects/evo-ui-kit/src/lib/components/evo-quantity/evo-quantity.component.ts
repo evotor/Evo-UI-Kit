@@ -1,31 +1,16 @@
 import {
-    AfterViewInit,
     ChangeDetectionStrategy,
     ChangeDetectorRef,
     Component,
     ElementRef,
     EventEmitter,
     forwardRef,
-    HostListener,
-    Inject,
-    InjectFlags,
-    Injector,
     Input,
-    OnDestroy,
     Output,
     ViewChild,
 } from '@angular/core';
-import {
-    AbstractControl,
-    ControlValueAccessor,
-    FormControl,
-    NG_VALUE_ACCESSOR,
-    NgControl,
-    Validators,
-} from '@angular/forms';
+import {ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR, Validators} from '@angular/forms';
 import {coerceNumberProperty, NumberInput} from '@angular/cdk/coercion';
-import {Subject} from 'rxjs';
-import {takeUntil, tap} from 'rxjs/operators';
 import {InputMode} from './enums/input-mode';
 import {EvoQuantitySize} from './types/evo-quantity-size';
 import {EvoQuantityTheme} from './types/evo-quantity-theme';
@@ -43,7 +28,7 @@ import {EvoQuantityTheme} from './types/evo-quantity-theme';
         },
     ],
 })
-export class EvoQuantityComponent implements ControlValueAccessor, AfterViewInit, OnDestroy {
+export class EvoQuantityComponent implements ControlValueAccessor {
     @Input()
     get min(): number {
         return this._min;
@@ -85,12 +70,12 @@ export class EvoQuantityComponent implements ControlValueAccessor, AfterViewInit
     @Output() manualInputStart = new EventEmitter<void>(); // u may need to disable submit btn while manual mode is active
     @Output() manualInputEnd = new EventEmitter<void>();
 
-    @ViewChild('inputElement', {read: ElementRef}) inputElement: ElementRef;
+    @ViewChild('inputElement') inputElement: ElementRef<HTMLInputElement>;
 
     mode = InputMode.PER_BUTTONS;
     readonly InputMode = InputMode;
 
-    readonly control = new FormControl('', {
+    readonly control = new FormControl(null, {
         validators: [
             // arrow functions cuz this.min and this.max may change in runtime
             (control) => Validators.min(this.min)(control),
@@ -98,30 +83,16 @@ export class EvoQuantityComponent implements ControlValueAccessor, AfterViewInit
         ],
         updateOn: 'change',
     });
-    private lastConfirmedValue: number;
-    private readonly destroy$ = new Subject<void>();
-
-    private ngControl: NgControl;
-    private readonly cdr: ChangeDetectorRef;
-
-    private onChange: (_: number) => void;
-    private onTouched: () => void;
+    private lastConfirmedValue: number | null = null;
+    private onChange?: (value: number | null) => void;
+    private onTouched?: () => void;
 
     private _max = Infinity;
     private _min = 0;
     private _step = 1;
     private _pricePerOne: number;
 
-    constructor(@Inject(Injector) private readonly injector: Injector) {
-        this.cdr = injector.get(ChangeDetectorRef);
-    }
-
-    get parentFormControl(): AbstractControl | undefined {
-        if (!this.ngControl) {
-            this.ngControl = this.injector.get(NgControl, null, InjectFlags.Self | InjectFlags.Optional);
-        }
-        return this.ngControl?.control;
-    }
+    constructor(private readonly cdr: ChangeDetectorRef) {}
 
     get wrapClasses(): {[cssClass: string]: boolean} {
         return {
@@ -131,82 +102,76 @@ export class EvoQuantityComponent implements ControlValueAccessor, AfterViewInit
         };
     }
 
-    ngAfterViewInit(): void {
-        this.parentFormControl?.statusChanges
-            .pipe(
-                tap(() => this.cdr.markForCheck()),
-                takeUntil(this.destroy$),
-            )
-            .subscribe();
-    }
-
-    ngOnDestroy(): void {
-        this.destroy$.next();
-        this.destroy$.complete();
-    }
-
-    @HostListener('document:keydown.escape', ['$event'])
-    onEscKeyDown(event: KeyboardEvent): void {
-        if (this.mode === InputMode.MANUAL) {
-            event.preventDefault();
-            this.cancelManualMode();
-        }
-    }
-
-    @HostListener('document:keydown.enter', ['$event'])
-    onEnterKeyDown(event: KeyboardEvent): void {
-        if (this.mode === InputMode.MANUAL) {
-            event.preventDefault();
-            this.finishManualMode(this.control.value);
-        }
-    }
-
-    onClickOutside(): void {
-        if (this.mode === InputMode.MANUAL) {
-            this.cancelManualMode();
-        }
-    }
-
     onInputFocus(): void {
-        this.startManualMode();
+        if (!this.isInputAllowed || this.control.disabled || this.mode === InputMode.MANUAL) {
+            return;
+        }
+
+        this.mode = InputMode.MANUAL;
+        this.manualInputStart.emit();
     }
 
-    onFinishManualModeBtnClick(): void {
-        this.finishManualMode(this.control.value);
-        this.onTouched();
+    onFocusOut(event: FocusEvent): void {
+        const wrapper = event.currentTarget as HTMLElement;
+        if (!wrapper.contains(event.relatedTarget as Node)) {
+            this.finishManualMode('cancel');
+        }
+    }
+
+    finishManualMode(action: 'confirm' | 'cancel', event?: KeyboardEvent): void {
+        if (this.mode !== InputMode.MANUAL) {
+            return;
+        }
+
+        event?.preventDefault();
+        this.mode = InputMode.PER_BUTTONS;
+        this.inputElement.nativeElement.blur();
+
+        if (action === 'confirm' && this.control.enabled) {
+            this.confirmValue(this.getNearestValidValue(this.control.value));
+        } else {
+            this.control.setValue(this.lastConfirmedValue);
+        }
+
+        if (this.control.enabled) {
+            this.onTouched?.();
+        }
+        this.manualInputEnd.emit();
     }
 
     onChangeValueByStepClick(step: number): void {
         const newValue = this.control.value + step;
         this.confirmValue(this.getNearestValidValue(newValue));
 
-        this.onTouched();
+        this.onTouched?.();
     }
 
     onDeleteBtnClick(): void {
         this.delete.emit();
     }
 
-    writeValue(value: any): void {
+    writeValue(value: number | null): void {
         this.lastConfirmedValue = value;
         this.control.setValue(value);
+        this.cdr.markForCheck();
     }
 
-    registerOnChange(fn: any): void {
+    registerOnChange(fn: (value: number | null) => void): void {
         this.onChange = fn;
     }
 
-    registerOnTouched(fn: any): void {
+    registerOnTouched(fn: () => void): void {
         this.onTouched = fn;
     }
 
     setDisabledState(isDisabled: boolean): void {
         if (isDisabled) {
             this.control.disable();
+            this.finishManualMode('cancel');
         } else {
             this.control.enable();
         }
-        this.cdr.detectChanges();
+        this.cdr.markForCheck();
     }
 
     private confirmValue(value: number): void {
@@ -217,35 +182,7 @@ export class EvoQuantityComponent implements ControlValueAccessor, AfterViewInit
         }
 
         this.lastConfirmedValue = value;
-        this.onChange(value);
-    }
-
-    private startManualMode(): void {
-        if (this.mode === InputMode.MANUAL) {
-            return;
-        }
-
-        this.manualInputStart.emit();
-
-        this.mode = InputMode.MANUAL;
-        this.onTouched();
-    }
-
-    private finishManualMode(value: number): void {
-        if (this.mode !== InputMode.MANUAL) {
-            return;
-        }
-
-        this.inputElement?.nativeElement.blur();
-        this.mode = InputMode.PER_BUTTONS;
-
-        this.confirmValue(this.getNearestValidValue(value));
-
-        this.manualInputEnd.emit();
-    }
-
-    private cancelManualMode(): void {
-        this.finishManualMode(this.lastConfirmedValue);
+        this.onChange?.(value);
     }
 
     private getNearestValidValue(value: number): number {

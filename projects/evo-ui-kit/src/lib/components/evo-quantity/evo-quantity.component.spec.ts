@@ -1,13 +1,9 @@
-import {ComponentFixture, fakeAsync, TestBed, tick, waitForAsync} from '@angular/core/testing';
-import {EvoQuantityComponent} from './evo-quantity.component';
-import {FormsModule, ReactiveFormsModule} from '@angular/forms';
-import {LOCALE_ID, NO_ERRORS_SCHEMA} from '@angular/core';
-import {InputMode} from './enums/input-mode';
+import {Component} from '@angular/core';
+import {ComponentFixture, TestBed, waitForAsync} from '@angular/core/testing';
+import {FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms';
 import {By} from '@angular/platform-browser';
-import {registerLocaleData} from '@angular/common';
-import localeRu from '@angular/common/locales/ru';
-
-registerLocaleData(localeRu);
+import {EvoQuantityComponent} from './evo-quantity.component';
+import {EvoQuantityModule} from './evo-quantity.module';
 
 describe('EvoQuantityComponent', () => {
     const CONTROL_BTN_SELECTOR = '.evo-quantity__control';
@@ -17,28 +13,17 @@ describe('EvoQuantityComponent', () => {
     let fixture: ComponentFixture<EvoQuantityComponent>;
 
     beforeEach(waitForAsync(() => {
-        TestBed.configureTestingModule({
-            imports: [FormsModule, ReactiveFormsModule],
-            declarations: [EvoQuantityComponent],
-            schemas: [NO_ERRORS_SCHEMA],
-            providers: [{provide: LOCALE_ID, useValue: 'ru'}],
-        }).compileComponents();
+        TestBed.configureTestingModule({imports: [EvoQuantityModule]}).compileComponents();
     }));
 
     beforeEach(() => {
         fixture = TestBed.createComponent(EvoQuantityComponent);
         component = fixture.componentInstance;
-        fixture.detectChanges();
     });
 
     it('should create', () => {
+        fixture.detectChanges();
         expect(component).toBeTruthy();
-    });
-
-    it('should unsubscribe on destroy', () => {
-        const destroySpy = spyOn(component['destroy$'], 'next');
-        component.ngOnDestroy();
-        expect(destroySpy).toHaveBeenCalled();
     });
 
     describe('ControlValueAccessor', () => {
@@ -48,100 +33,55 @@ describe('EvoQuantityComponent', () => {
             expect(component.control.value).toBe(5);
         });
 
-        it('should not call onChange when writeValue is called', fakeAsync(() => {
+        it('should not call onChange when writeValue is called', () => {
             const onChangeSpy = jasmine.createSpy('onChange');
             component.registerOnChange(onChangeSpy);
 
             component.writeValue(10);
-            tick();
             fixture.detectChanges();
 
             expect(onChangeSpy).not.toHaveBeenCalled();
             expect(component.control.value).toBe(10);
-        }));
+        });
 
-        it('should call onChange on user interaction via step buttons', fakeAsync(() => {
+        it('should call onChange on user interaction via step buttons', () => {
             const onChangeSpy = jasmine.createSpy('onChange');
             component.registerOnChange(onChangeSpy);
-            component.registerOnTouched(() => {});
             component.writeValue(5);
-            tick();
             fixture.detectChanges();
-
-            onChangeSpy.calls.reset();
 
             const buttons = fixture.debugElement.queryAll(By.css(CONTROL_BTN_SELECTOR));
-            buttons[1].triggerEventHandler('click', null);
-            tick();
-            fixture.detectChanges();
+            buttons[1].nativeElement.click();
 
             expect(onChangeSpy).toHaveBeenCalledWith(6);
             expect(onChangeSpy).toHaveBeenCalledTimes(1);
-        }));
-    });
-
-    describe('step buttons', () => {
-        it('should increment value on plus button click', fakeAsync(() => {
-            component.registerOnChange(() => {});
-            component.registerOnTouched(() => {});
-            component.writeValue(5);
-            component.step = 1;
-            fixture.detectChanges();
-
-            const buttons = fixture.debugElement.queryAll(By.css(CONTROL_BTN_SELECTOR));
-            buttons[1].triggerEventHandler('click', null);
-            tick();
-            fixture.detectChanges();
-
-            expect(component.control.value).toBe(6);
-        }));
-
-        it('should decrement value on minus button click', fakeAsync(() => {
-            component.registerOnChange(() => {});
-            component.registerOnTouched(() => {});
-            component.writeValue(5);
-            component.step = 1;
-            fixture.detectChanges();
-
-            const buttons = fixture.debugElement.queryAll(By.css(CONTROL_BTN_SELECTOR));
-            buttons[0].triggerEventHandler('click', null);
-            tick();
-            fixture.detectChanges();
-
-            expect(component.control.value).toBe(4);
-        }));
+        });
     });
 
     describe('min/max constraints', () => {
-        it('should not go below min value', fakeAsync(() => {
-            component.registerOnChange(() => {});
-            component.registerOnTouched(() => {});
+        it('should not go below min value', () => {
             component.min = 0;
-            component.writeValue(0);
+            component.step = 2;
+            component.writeValue(1);
             fixture.detectChanges();
 
             const buttons = fixture.debugElement.queryAll(By.css(CONTROL_BTN_SELECTOR));
-            buttons[0].triggerEventHandler('click', null);
-            tick();
-            fixture.detectChanges();
+            buttons[0].nativeElement.click();
 
             expect(component.control.value).toBe(0);
-        }));
+        });
 
-        it('should not go above max value', fakeAsync(() => {
-            component.registerOnChange(() => {});
-            component.registerOnTouched(() => {});
+        it('should not go above max value', () => {
             component.max = 10;
-            component.writeValue(10);
+            component.step = 2;
+            component.writeValue(9);
             fixture.detectChanges();
 
             const buttons = fixture.debugElement.queryAll(By.css(CONTROL_BTN_SELECTOR));
-            buttons[1].triggerEventHandler('click', null);
-            tick();
-            fixture.detectChanges();
+            buttons[1].nativeElement.click();
 
             expect(component.control.value).toBe(10);
-        }));
+        });
     });
 
     describe('size', () => {
@@ -188,25 +128,22 @@ describe('EvoQuantityComponent', () => {
     });
 
     describe('disabled state', () => {
-        it('should disable control when setDisabledState is called with true', fakeAsync(() => {
+        it('should disable control when setDisabledState is called with true', () => {
             component.setDisabledState(true);
-            tick();
             fixture.detectChanges();
 
             expect(component.control.disabled).toBeTruthy();
-        }));
+        });
 
-        it('should enable control when setDisabledState is called with false', fakeAsync(() => {
+        it('should enable control when setDisabledState is called with false', () => {
             component.setDisabledState(true);
-            tick();
             fixture.detectChanges();
 
             component.setDisabledState(false);
-            tick();
             fixture.detectChanges();
 
             expect(component.control.disabled).toBeFalsy();
-        }));
+        });
 
         it('should disable minus button when value equals min', () => {
             component.min = 0;
@@ -219,51 +156,45 @@ describe('EvoQuantityComponent', () => {
             expect(minusBtn.disabled).toBeTruthy();
         });
 
-        it('should disable plus button when value equals max', fakeAsync(() => {
+        it('should disable plus button when value equals max', () => {
             component.max = 10;
             component.writeValue(10);
-            tick();
-            component['cdr'].markForCheck();
             fixture.detectChanges();
 
             const plusBtnIcon = fixture.debugElement.query(By.css('evo-icon[shape="plus"]'));
             const plusBtn = plusBtnIcon.parent.nativeElement;
 
             expect(plusBtn.disabled).toBeTruthy();
-        }));
+        });
 
-        it('should disable all buttons when control is disabled', fakeAsync(() => {
+        it('should disable all buttons when control is disabled', () => {
             component.writeValue(5);
             component.setDisabledState(true);
-            tick();
             fixture.detectChanges();
 
             const buttons = fixture.debugElement.queryAll(By.css(CONTROL_BTN_SELECTOR));
             buttons.forEach((btn) => {
                 expect(btn.nativeElement.disabled).toBeTruthy();
             });
-        }));
+        });
 
-        it('should have disabled class on input when control is disabled', fakeAsync(() => {
+        it('should have disabled class on input when control is disabled', () => {
             component.setDisabledState(true);
-            tick();
             fixture.detectChanges();
 
             const input = fixture.debugElement.query(By.css(INPUT_SELECTOR));
             expect(input.nativeElement.classList).toContain('evo-quantity__field_disabled');
-        }));
+        });
     });
 
     describe('isDeletable', () => {
         const DELETE_BTN_SELECTOR = '.evo-quantity__control evo-icon[shape="delete"]';
         const MINUS_BTN_SELECTOR = '.evo-quantity__control evo-icon[shape="minus"]';
 
-        it('should show delete button when isDeletable is true and value equals min', fakeAsync(() => {
+        it('should show delete button when isDeletable is true and value equals min', () => {
             component.isDeletable = true;
             component.min = 1;
             component.writeValue(1);
-            tick();
-            component['cdr'].markForCheck();
             fixture.detectChanges();
 
             const deleteBtn = fixture.debugElement.query(By.css(DELETE_BTN_SELECTOR));
@@ -271,14 +202,12 @@ describe('EvoQuantityComponent', () => {
 
             expect(deleteBtn).toBeTruthy();
             expect(minusBtn).toBeFalsy();
-        }));
+        });
 
-        it('should show minus button when isDeletable is true but value is above min', fakeAsync(() => {
+        it('should show minus button when isDeletable is true but value is above min', () => {
             component.isDeletable = true;
             component.min = 1;
             component.writeValue(2);
-            tick();
-            component['cdr'].markForCheck();
             fixture.detectChanges();
 
             const deleteBtn = fixture.debugElement.query(By.css(DELETE_BTN_SELECTOR));
@@ -286,14 +215,12 @@ describe('EvoQuantityComponent', () => {
 
             expect(deleteBtn).toBeFalsy();
             expect(minusBtn).toBeTruthy();
-        }));
+        });
 
-        it('should show minus button when isDeletable is false and value equals min', fakeAsync(() => {
+        it('should show minus button when isDeletable is false and value equals min', () => {
             component.isDeletable = false;
             component.min = 1;
             component.writeValue(1);
-            tick();
-            component['cdr'].markForCheck();
             fixture.detectChanges();
 
             const deleteBtn = fixture.debugElement.query(By.css(DELETE_BTN_SELECTOR));
@@ -301,66 +228,52 @@ describe('EvoQuantityComponent', () => {
 
             expect(deleteBtn).toBeFalsy();
             expect(minusBtn).toBeTruthy();
-        }));
-
-        it('should emit delete event when delete button is clicked', fakeAsync(() => {
-            spyOn(component.delete, 'emit');
-            component.isDeletable = true;
-            component.min = 1;
-            component.writeValue(1);
-            tick();
-            component['cdr'].markForCheck();
-            fixture.detectChanges();
-
-            const deleteBtn = fixture.debugElement.query(By.css(DELETE_BTN_SELECTOR)).parent;
-            deleteBtn.triggerEventHandler('click', null);
-
-            expect(component.delete.emit).toHaveBeenCalled();
-        }));
+        });
     });
 
     describe('isInputAllowed', () => {
-        it('should have readonly input when isInputAllowed is false', () => {
-            component.isInputAllowed = false;
+        it('should keep the step buttons when the readonly input receives focus', () => {
+            spyOn(component.manualInputStart, 'emit');
+            fixture.detectChanges();
+
+            const input = fixture.debugElement.query(By.css(INPUT_SELECTOR));
+            expect(input.nativeElement.readOnly).toBeTruthy();
+            input.nativeElement.focus();
+            fixture.detectChanges();
+
+            expect(component.manualInputStart.emit).not.toHaveBeenCalled();
+            expect(fixture.debugElement.query(By.css('evo-icon[shape="plus"]'))).toBeTruthy();
+            expect(fixture.debugElement.query(By.css('evo-icon[shape="minus"]'))).toBeTruthy();
+        });
+
+        it('should not have readonly input when isInputAllowed is true', () => {
+            component.isInputAllowed = true;
+            fixture.detectChanges();
+
+            const input = fixture.debugElement.query(By.css(INPUT_SELECTOR));
+            expect(input.nativeElement.readOnly).toBeFalsy();
+        });
+
+        it('should have readonly input when disabled even if isInputAllowed is true', () => {
+            component.isInputAllowed = true;
+            component.setDisabledState(true);
             fixture.detectChanges();
 
             const input = fixture.debugElement.query(By.css(INPUT_SELECTOR));
             expect(input.nativeElement.readOnly).toBeTruthy();
         });
-
-        it('should not have readonly input when isInputAllowed is true', fakeAsync(() => {
-            component.isInputAllowed = true;
-            tick();
-            component['cdr'].markForCheck();
-            fixture.detectChanges();
-
-            const input = fixture.debugElement.query(By.css(INPUT_SELECTOR));
-            expect(input.nativeElement.readOnly).toBeFalsy();
-        }));
-
-        it('should have readonly input when disabled even if isInputAllowed is true', fakeAsync(() => {
-            component.isInputAllowed = true;
-            component.setDisabledState(true);
-            tick();
-            fixture.detectChanges();
-
-            const input = fixture.debugElement.query(By.css(INPUT_SELECTOR));
-            expect(input.nativeElement.readOnly).toBeTruthy();
-        }));
     });
 
     describe('pricePerOne hint', () => {
         const HINT_SELECTOR = '.evo-quantity__hint';
 
-        it('should display hint when pricePerOne is set', fakeAsync(() => {
+        it('should display hint when pricePerOne is set', () => {
             component.pricePerOne = 100;
-            tick();
-            component['cdr'].markForCheck();
             fixture.detectChanges();
 
             const hint = fixture.debugElement.query(By.css(HINT_SELECTOR));
             expect(hint).toBeTruthy();
-        }));
+        });
 
         it('should not display hint when pricePerOne is not set', () => {
             component.pricePerOne = undefined;
@@ -370,273 +283,293 @@ describe('EvoQuantityComponent', () => {
             expect(hint).toBeFalsy();
         });
 
-        it('should not display hint when control is disabled', fakeAsync(() => {
+        it('should not display hint when control is disabled', () => {
             component.pricePerOne = 100;
             component.setDisabledState(true);
-            tick();
             fixture.detectChanges();
 
             const hint = fixture.debugElement.query(By.css(HINT_SELECTOR));
             expect(hint).toBeFalsy();
-        }));
-    });
-
-    describe('MANUAL mode', () => {
-        const CHECK_BTN_SELECTOR = '.evo-quantity__control evo-icon[shape="check-rounded"]';
-        const PLUS_BTN_SELECTOR = '.evo-quantity__control evo-icon[shape="plus"]';
-        const MINUS_BTN_SELECTOR = '.evo-quantity__control evo-icon[shape="minus"]';
-
-        it('should start in PER_BUTTONS mode', () => {
-            expect(component.mode).toBe(InputMode.PER_BUTTONS);
-        });
-
-        it('should emit manualInputStart when focusing input', () => {
-            spyOn(component.manualInputStart, 'emit');
-            component.registerOnTouched(() => {});
-            component.isInputAllowed = true;
-            fixture.detectChanges();
-
-            const input = fixture.debugElement.query(By.css(INPUT_SELECTOR));
-            input.nativeElement.dispatchEvent(new Event('focus'));
-            fixture.detectChanges();
-
-            expect(component.manualInputStart.emit).toHaveBeenCalled();
-        });
-
-        it('should emit manualInputEnd when finishing manual mode', () => {
-            spyOn(component.manualInputEnd, 'emit');
-            component.registerOnChange(() => {});
-            component.registerOnTouched(() => {});
-            component.writeValue(5);
-
-            component.onInputFocus();
-            fixture.detectChanges();
-
-            component.onFinishManualModeBtnClick();
-            fixture.detectChanges();
-
-            expect(component.manualInputEnd.emit).toHaveBeenCalled();
-        });
-
-        it('should show only check button in manual mode (hide plus and minus)', () => {
-            component.registerOnTouched(() => {});
-            component.isInputAllowed = true;
-            component.writeValue(5);
-            fixture.detectChanges();
-
-            const input = fixture.debugElement.query(By.css(INPUT_SELECTOR));
-            input.nativeElement.dispatchEvent(new Event('focus'));
-            fixture.detectChanges();
-
-            const checkBtn = fixture.debugElement.query(By.css(CHECK_BTN_SELECTOR));
-            const plusBtn = fixture.debugElement.query(By.css(PLUS_BTN_SELECTOR));
-            const minusBtn = fixture.debugElement.query(By.css(MINUS_BTN_SELECTOR));
-
-            expect(checkBtn).toBeTruthy();
-            expect(plusBtn).toBeFalsy();
-            expect(minusBtn).toBeFalsy();
-        });
-
-        it('should confirm value when check button is clicked', fakeAsync(() => {
-            const onChangeSpy = jasmine.createSpy('onChange');
-            component.registerOnChange(onChangeSpy);
-            component.registerOnTouched(() => {});
-            component.isInputAllowed = true;
-            component.writeValue(5);
-            tick();
-            fixture.detectChanges();
-
-            onChangeSpy.calls.reset();
-
-            component.onInputFocus();
-            component['cdr'].markForCheck();
-            fixture.detectChanges();
-
-            component.control.setValue(10);
-            fixture.detectChanges();
-
-            const checkBtn = fixture.debugElement.query(By.css(CHECK_BTN_SELECTOR)).parent;
-            checkBtn.triggerEventHandler('click', null);
-            tick();
-            fixture.detectChanges();
-
-            expect(component.mode).toBe(InputMode.PER_BUTTONS);
-            expect(onChangeSpy).toHaveBeenCalledWith(10);
-        }));
-    });
-
-    describe('keyboard events', () => {
-        it('should cancel manual mode on Escape key', fakeAsync(() => {
-            component.registerOnChange(() => {});
-            component.registerOnTouched(() => {});
-            component.writeValue(5);
-            component.isInputAllowed = true;
-            fixture.detectChanges();
-
-            component.onInputFocus();
-            fixture.detectChanges();
-            expect(component.mode).toBe(InputMode.MANUAL);
-
-            component.control.setValue(10);
-            fixture.detectChanges();
-
-            const event = new KeyboardEvent('keydown', {key: 'Escape'});
-            document.dispatchEvent(event);
-            tick();
-            fixture.detectChanges();
-
-            expect(component.mode).toBe(InputMode.PER_BUTTONS);
-            expect(component.control.value).toBe(5);
-        }));
-
-        it('should confirm manual mode on Enter key', fakeAsync(() => {
-            component.registerOnChange(() => {});
-            component.registerOnTouched(() => {});
-            component.writeValue(5);
-            component.isInputAllowed = true;
-            fixture.detectChanges();
-
-            component.onInputFocus();
-            fixture.detectChanges();
-
-            component.control.setValue(10);
-            fixture.detectChanges();
-
-            const event = new KeyboardEvent('keydown', {key: 'Enter'});
-            document.dispatchEvent(event);
-            tick();
-            fixture.detectChanges();
-
-            expect(component.mode).toBe(InputMode.PER_BUTTONS);
-            expect(component.control.value).toBe(10);
-        }));
-
-        it('should not react to Escape when not in manual mode', () => {
-            component.writeValue(5);
-            fixture.detectChanges();
-
-            const event = new KeyboardEvent('keydown', {key: 'Escape'});
-            document.dispatchEvent(event);
-            fixture.detectChanges();
-
-            expect(component.mode).toBe(InputMode.PER_BUTTONS);
-            expect(component.control.value).toBe(5);
-        });
-    });
-
-    describe('onClickOutside', () => {
-        it('should cancel manual mode after onClickOutside call', fakeAsync(() => {
-            component.registerOnChange(() => {});
-            component.registerOnTouched(() => {});
-            component.isInputAllowed = true;
-            component.writeValue(5);
-            fixture.detectChanges();
-
-            component.onInputFocus();
-            fixture.detectChanges();
-
-            component.control.setValue(10);
-            fixture.detectChanges();
-
-            component.onClickOutside();
-            tick();
-            fixture.detectChanges();
-
-            expect(component.mode).toBe(InputMode.PER_BUTTONS);
-            expect(component.control.value).toBe(5);
-        }));
-
-        it('should not affect PER_BUTTONS mode after onClickOutside call', () => {
-            component.writeValue(5);
-            fixture.detectChanges();
-
-            component.onClickOutside();
-            fixture.detectChanges();
-
-            expect(component.mode).toBe(InputMode.PER_BUTTONS);
-            expect(component.control.value).toBe(5);
         });
     });
 
     describe('string coercion', () => {
         it('should coerce string min to number', () => {
-            (component as any).min = '5';
+            component.min = '5';
             expect(component.min).toBe(5);
             expect(typeof component.min).toBe('number');
         });
 
         it('should coerce string max to number', () => {
-            (component as any).max = '100';
+            component.max = '100';
             expect(component.max).toBe(100);
             expect(typeof component.max).toBe('number');
         });
 
         it('should coerce string step to number', () => {
-            (component as any).step = '2';
+            component.step = '2';
             expect(component.step).toBe(2);
             expect(typeof component.step).toBe('number');
         });
 
         it('should coerce string pricePerOne to number', () => {
-            (component as any).pricePerOne = '150';
+            component.pricePerOne = '150';
             expect(component.pricePerOne).toBe(150);
             expect(typeof component.pricePerOne).toBe('number');
         });
 
         it('should use default value for invalid min', () => {
-            (component as any).min = 'invalid';
+            component.min = 'invalid';
             expect(component.min).toBe(0);
         });
 
         it('should use default value for invalid max', () => {
-            (component as any).max = 'invalid';
+            component.max = 'invalid';
             expect(component.max).toBe(Infinity);
         });
 
         it('should use default value for invalid step', () => {
-            (component as any).step = 'invalid';
+            component.step = 'invalid';
             expect(component.step).toBe(1);
         });
 
-        it('should correctly clamp value with string min/max after manual input', fakeAsync(() => {
-            component.registerOnChange(() => {});
-            component.registerOnTouched(() => {});
-            (component as any).min = '1';
-            (component as any).max = '10';
-            component.writeValue(5);
-            tick();
-            fixture.detectChanges();
-
-            component.onInputFocus();
-            fixture.detectChanges();
-
-            component.control.setValue(15);
-            fixture.detectChanges();
-
-            component.onFinishManualModeBtnClick();
-            tick();
-            fixture.detectChanges();
-
-            expect(component.control.value).toBe(10);
-            expect(typeof component.control.value).toBe('number');
-        }));
-
-        it('should correctly increment with string step', fakeAsync(() => {
-            component.registerOnChange(() => {});
-            component.registerOnTouched(() => {});
-            (component as any).step = '5';
+        it('should correctly increment with string step', () => {
+            component.step = '5';
             component.writeValue(10);
-            tick();
-            component['cdr'].markForCheck();
             fixture.detectChanges();
 
             const plusBtnIcon = fixture.debugElement.query(By.css('evo-icon[shape="plus"]'));
-            const plusBtn = plusBtnIcon.parent;
-            plusBtn.triggerEventHandler('click', null);
-            tick();
-            fixture.detectChanges();
+            plusBtnIcon.parent.nativeElement.click();
 
             expect(component.control.value).toBe(15);
-        }));
+        });
+    });
+});
+
+@Component({
+    template: `
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+            <evo-quantity
+                formControlName="quantity"
+                min="1"
+                [max]="max"
+                [step]="step"
+                [isDeletable]="true"
+                [isInputAllowed]="true"
+                (manualInputStart)="onStart()"
+                (manualInputEnd)="onEnd()"
+                (delete)="onDelete()"
+            ></evo-quantity>
+            <input class="other" />
+        </form>
+    `,
+})
+class QuantityFormHostComponent {
+    form = new FormGroup({quantity: new FormControl(5)});
+    max: number | string = '10';
+    step = 1;
+    onSubmit = jasmine.createSpy('submit');
+    onStart = jasmine.createSpy('manualInputStart');
+    onEnd = jasmine.createSpy('manualInputEnd');
+    onDelete = jasmine.createSpy('delete');
+}
+
+describe('EvoQuantityComponent in a reactive form', () => {
+    let fixture: ComponentFixture<QuantityFormHostComponent>;
+    let host: QuantityFormHostComponent;
+    let input: HTMLInputElement;
+    let other: HTMLInputElement;
+
+    beforeEach(waitForAsync(() => {
+        TestBed.configureTestingModule({
+            imports: [ReactiveFormsModule, EvoQuantityModule],
+            declarations: [QuantityFormHostComponent],
+        }).compileComponents();
+    }));
+
+    beforeEach(() => {
+        fixture = TestBed.createComponent(QuantityFormHostComponent);
+        host = fixture.componentInstance;
+        fixture.detectChanges();
+        input = fixture.nativeElement.querySelector('evo-quantity input');
+        other = fixture.nativeElement.querySelector('.other');
+    });
+
+    function button(shape: string): HTMLButtonElement {
+        return fixture.nativeElement.querySelector(`evo-icon[shape="${shape}"]`)?.closest('button');
+    }
+
+    function enterValue(value: number): void {
+        input.focus();
+        fixture.detectChanges();
+        input.value = String(value);
+        input.dispatchEvent(new Event('input', {bubbles: true}));
+        fixture.detectChanges();
+    }
+
+    function pressKey(target: HTMLElement, key: string): KeyboardEvent {
+        const event = new KeyboardEvent('keydown', {key, bubbles: true, cancelable: true});
+        target.dispatchEvent(event);
+        fixture.detectChanges();
+        return event;
+    }
+
+    it('should increment and decrement the quantity without submitting the form', () => {
+        button('plus').click();
+        fixture.detectChanges();
+        expect(host.form.value.quantity).toBe(6);
+
+        button('minus').click();
+        fixture.detectChanges();
+        expect(host.form.value.quantity).toBe(5);
+        expect(host.onSubmit).not.toHaveBeenCalled();
+    });
+
+    it('should emit delete without submitting the form', () => {
+        host.form.controls.quantity.setValue(1);
+        fixture.detectChanges();
+        button('delete').click();
+
+        expect(host.onDelete).toHaveBeenCalledTimes(1);
+        expect(host.onSubmit).not.toHaveBeenCalled();
+    });
+
+    it('should update the buttons after a silent model write', () => {
+        const quantity = host.form.controls.quantity;
+        quantity.setValue(1, {emitEvent: false});
+        fixture.detectChanges();
+        expect(button('delete')).toBeTruthy();
+
+        quantity.setValue(10, {emitEvent: false});
+        fixture.detectChanges();
+        expect(input.value).toBe('10');
+        expect(button('delete')).toBeFalsy();
+        expect(button('minus')).toBeTruthy();
+        expect(button('plus').disabled).toBeTrue();
+    });
+
+    it('should keep edits local and show only the check button until confirmation', () => {
+        enterValue(8);
+
+        expect(host.onStart).toHaveBeenCalledTimes(1);
+        expect(host.onEnd).not.toHaveBeenCalled();
+        expect(host.form.controls.quantity.untouched).toBeTrue();
+        expect(host.form.value.quantity).toBe(5);
+        expect(button('check-rounded')).toBeTruthy();
+        expect(button('plus')).toBeFalsy();
+        expect(button('minus')).toBeFalsy();
+    });
+
+    it('should allow focusing the check button and confirm without submitting the form', () => {
+        enterValue(8);
+        button('check-rounded').focus();
+        fixture.detectChanges();
+        expect(host.onEnd).not.toHaveBeenCalled();
+
+        button('check-rounded').click();
+        fixture.detectChanges();
+        expect(host.form.value.quantity).toBe(8);
+        expect(host.onEnd).toHaveBeenCalledTimes(1);
+        expect(host.onSubmit).not.toHaveBeenCalled();
+    });
+
+    it('should confirm on Enter and clamp the value to the configured maximum', () => {
+        enterValue(15);
+        expect(pressKey(input, 'Enter').defaultPrevented).toBeTrue();
+
+        expect(host.form.value.quantity).toBe(10);
+        expect(input.value).toBe('10');
+        expect(host.onEnd).toHaveBeenCalledTimes(1);
+        expect(button('plus').disabled).toBeTrue();
+    });
+
+    it('should commit on Enter when the parent control updates on blur', () => {
+        const quantity = new FormControl(5, {updateOn: 'blur'});
+        host.form.setControl('quantity', quantity);
+        fixture.detectChanges();
+        enterValue(8);
+        pressKey(input, 'Enter');
+
+        expect(quantity.touched).toBeTrue();
+        expect(host.form.value.quantity).toBe(8);
+        expect(input.value).toBe('8');
+    });
+
+    it('should restore a null value below min on Escape without changing the model', () => {
+        const quantity = host.form.controls.quantity;
+        quantity.reset();
+        fixture.detectChanges();
+        enterValue(8);
+        pressKey(input, 'Escape');
+
+        expect(input.value).toBe('');
+        expect(quantity.value).toBeNull();
+        expect(quantity.pristine).toBeTrue();
+        expect(host.onEnd).toHaveBeenCalledTimes(1);
+    });
+
+    it('should restore the original value on outside click even if max changed while editing', () => {
+        enterValue(8);
+        host.max = 3;
+        fixture.detectChanges();
+        other.click();
+        fixture.detectChanges();
+
+        expect(input.value).toBe('5');
+        expect(host.form.value.quantity).toBe(5);
+        expect(host.form.pristine).toBeTrue();
+        expect(host.onEnd).toHaveBeenCalledTimes(1);
+    });
+
+    it('should ignore keys from other fields even while editing', () => {
+        enterValue(8);
+        expect(pressKey(other, 'Enter').defaultPrevented).toBeFalse();
+        expect(pressKey(other, 'Escape').defaultPrevented).toBeFalse();
+        expect(host.onEnd).not.toHaveBeenCalled();
+        expect(host.form.value.quantity).toBe(5);
+    });
+
+    it('should cancel when focus leaves the component', () => {
+        enterValue(8);
+        other.focus();
+        fixture.detectChanges();
+
+        expect(host.onEnd).toHaveBeenCalledTimes(1);
+        expect(document.activeElement).toBe(other);
+        expect(input.value).toBe('5');
+        expect(host.form.value.quantity).toBe(5);
+        expect(button('plus')).toBeTruthy();
+    });
+
+    it('should discard the draft when the parent disables the control', () => {
+        const quantity = host.form.controls.quantity;
+        enterValue(8);
+        quantity.disable({emitEvent: false});
+        fixture.detectChanges();
+
+        expect(input.disabled).toBeTrue();
+        expect(button('check-rounded')).toBeFalsy();
+        expect(button('plus').disabled).toBeTrue();
+        expect(host.onEnd).toHaveBeenCalledTimes(1);
+        expect(pressKey(other, 'Enter').defaultPrevented).toBeFalse();
+        expect(quantity.value).toBe(5);
+
+        quantity.enable({emitEvent: false});
+        fixture.detectChanges();
+        expect(input.value).toBe('5');
+        expect(button('plus').disabled).toBeFalse();
+    });
+
+    it('should use the same step for native input and step buttons', () => {
+        host.step = 2;
+        fixture.detectChanges();
+        input.focus();
+        input.stepUp();
+        input.dispatchEvent(new Event('input', {bubbles: true}));
+        pressKey(input, 'Enter');
+        expect(host.form.value.quantity).toBe(7);
+
+        button('minus').click();
+        expect(host.form.value.quantity).toBe(5);
     });
 });
