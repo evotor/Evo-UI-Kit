@@ -73,8 +73,8 @@
         flex: 1 1 auto;
         min-width: 0;
 
-        font-weight: 600;
-        font-size: 16px;
+        @include evo-text-paragraph(p6);
+
         text-align: center;
         border: none;
 
