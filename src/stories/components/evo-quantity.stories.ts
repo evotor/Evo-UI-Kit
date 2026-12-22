@@ -4,7 +4,7 @@ import {
     EvoQuantitySize,
     EvoQuantityTheme,
 } from '../../../projects/evo-ui-kit/src/lib/components/evo-quantity';
-import {FormControl, ReactiveFormsModule, Validators} from '@angular/forms';
+import {FormControl, ReactiveFormsModule} from '@angular/forms';
 
 const EVO_QUANTITY_THEMES_LIST: EvoQuantityTheme[] = ['default', 'borderless'];
 const EVO_QUANTITY_SIZES_LIST: EvoQuantitySize[] = ['normal', 'small'];
@@ -90,13 +90,13 @@ export const WithInputAllowed = () => ({
             <div class="section">
                 <h4 class="section__title">С ручным редактированием</h4>
                 <p class="evo-text-caption evo-text-caption_c1">Параметр <code>isInputAllowed</code></p>
-                 <evo-quantity 
-                        [formControl]="control"
-                        [min]="1" 
-                        [max]="10"    
-                        [isInputAllowed]="true"         
-                        style="display: block; width: 102px; margin-top: 32px"    
-                 ></evo-quantity>
+                <evo-quantity 
+                    [formControl]="control"
+                    [min]="1" 
+                    [max]="10"    
+                    [isInputAllowed]="true"         
+                    style="display: block; width: 102px; margin-top: 24px"    
+                ></evo-quantity>
             </div>
        `,
     props: {
@@ -116,7 +116,7 @@ export const WithDeletable = () => ({
                     <code>isDeletable</code>
                 </p>
                 <evo-quantity
-                    style="display: block; width: 102px; margin-top: 32px"
+                    style="display: block; width: 102px; margin-top: 24px"
                     [formControl]="control"
                     [min]="1"
                     [max]="10"
@@ -138,11 +138,11 @@ export const WithPrice = () => ({
                 <h4 class="section__title">С ценой</h4>
                 <p class="evo-text-caption evo-text-caption_c1">Параметр <code>pricePerOne</code></p>
                 <evo-quantity 
-                        [formControl]="control"
-                        [min]="1" 
-                        [max]="300"   
-                        [pricePerOne]="100"
-                        style="display: block; width: 102px; margin-top: 32px"         
+                    [formControl]="control"
+                    [min]="1" 
+                    [max]="300"   
+                    [pricePerOne]="100"
+                    style="display: block; width: 102px; margin-top: 24px"         
                 ></evo-quantity>
             </div>
        `,
