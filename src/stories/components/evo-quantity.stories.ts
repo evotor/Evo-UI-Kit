@@ -25,7 +25,7 @@ export default {
 
 export const Basic = () => ({
     styleUrls: ['../../assets/scss/story-global.scss'],
-    template: ` 
+    template: `
             <style>
                 .table-cell {
                     padding: 16px;
@@ -46,7 +46,7 @@ export const Basic = () => ({
                     background: none;
                 }
             </style>
-    
+
             <div class="section">
                 <h4 class="section__title">Размеры и темы</h4>
                 <p class="evo-text-caption evo-text-caption_c1">Параметры <code>size</code> и <code>theme</code>, соответственно.</p>
@@ -61,11 +61,11 @@ export const Basic = () => ({
                             <th class="table-cell table-cell_head">{{ theme }}</th>
                             <td class="table-cell" *ngFor="let size of EVO_QUANTITY_SIZES_LIST; let sizeIndex = index">
                                 <div class="table-cell__content">
-                                    <evo-quantity 
+                                    <evo-quantity
                                         [formControl]="controls[themeIndex][sizeIndex]"
-                                        [min]="1" 
+                                        [min]="1"
                                         [max]="999"
-                                        [theme]="theme" 
+                                        [theme]="theme"
                                         [size]="size"
                                     ></evo-quantity>
                                 </div>
@@ -90,17 +90,17 @@ export const WithInputAllowed = () => ({
             <div class="section">
                 <h4 class="section__title">С ручным редактированием</h4>
                 <p class="evo-text-caption evo-text-caption_c1">Параметр <code>isInputAllowed</code></p>
-                <evo-quantity 
+                <evo-quantity
                     [formControl]="control"
-                    [min]="1" 
-                    [max]="10"    
-                    [isInputAllowed]="true"         
-                    style="display: block; width: 102px; margin-top: 24px"    
+                    [min]="1"
+                    [max]="10"
+                    [isInputAllowed]="true"
+                    style="display: block; width: 102px; margin-top: 24px"
                 ></evo-quantity>
             </div>
        `,
     props: {
-        control: new FormControl('1'),
+        control: new FormControl(1),
     },
 });
 
@@ -125,7 +125,7 @@ export const WithDeletable = () => ({
         </div>
         `,
     props: {
-        control: new FormControl('1'),
+        control: new FormControl(1),
     },
 });
 
@@ -137,17 +137,17 @@ export const WithPrice = () => ({
             <div class="section">
                 <h4 class="section__title">С ценой</h4>
                 <p class="evo-text-caption evo-text-caption_c1">Параметр <code>pricePerOne</code></p>
-                <evo-quantity 
+                <evo-quantity
                     [formControl]="control"
-                    [min]="1" 
-                    [max]="300"   
+                    [min]="1"
+                    [max]="300"
                     [pricePerOne]="100"
-                    style="display: block; width: 102px; margin-top: 24px"         
+                    style="display: block; width: 102px; margin-top: 24px"
                 ></evo-quantity>
             </div>
        `,
     props: {
-        control: new FormControl('1'),
+        control: new FormControl(1),
     },
 });
 

@@ -72,15 +72,15 @@ gap: 24px;
 
         <p class="evo-text-subtitle evo-text-subtitle_s1">evo-text-subtitle(s1) = S1 Subtitle (in figma)</p>
         <p class="evo-text-subtitle evo-text-subtitle_s2">evo-text-subtitle(s2) = S2 Subtitle Bold</p>
-        
+
         <evo-note class="section__info" type="info">To disable auto transition to mobile subtitles, use second boolean parameter of <code>evo-text-subtitle()</code> mixin.</evo-note>
     </div>
-    
+
     <div class="section">
         <div class="section__title">Mobile Subtitles</div>
 
-        <p class="evo-text-mobile-subtitle evo-text-mobile-subtitle_s1">evo-text-subtitle(s1) = S1 Mobile Subtitle (in figma)</p>
-        <p class="evo-text-mobile-subtitle evo-text-mobile-subtitle_s2">evo-text-subtitle(s2) = S2 Mobile Subtitle Bold</p>
+        <p class="evo-text-mobile-subtitle evo-text-mobile-subtitle_s1">evo-text-mobile-subtitle(s1) = S1 Mobile Subtitle (in figma)</p>
+        <p class="evo-text-mobile-subtitle evo-text-mobile-subtitle_s2">evo-text-mobile-subtitle(s2) = S2 Mobile Subtitle Bold</p>
     </div>
 
     <div class="section">
@@ -125,7 +125,7 @@ gap: 24px;
 
         <p class="evo-text-tips">evo-text-tips() = Tips (in figma)</p>
     </div>
-    
+
     <div class="section">
         <div class="section__title">Side Menu</div>
 
