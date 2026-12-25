@@ -84,7 +84,7 @@ evo-badge {
             --inner-icon-size: 24px;
             --inner-padding: 3px 8px;
             --inner-min-height: 32px;
-            @include subtitleMixin.evo-text-subtitle(s2);
+            @include subtitleMixin.evo-text-subtitle(s2, false);
         }
     }
 }

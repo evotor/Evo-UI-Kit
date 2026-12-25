@@ -1,9 +1,6 @@
 @use "sass:list";
+@import "evo-text-caption-mixin";
 
 @mixin evo-text-tips() {
-    font-family: var(--evo-font);
-    font-size: 12px;
-    line-height: 18px;
-    font-weight: 500;
-    letter-spacing: 0.3px;
+    @include evo-text-caption(c1);
 }

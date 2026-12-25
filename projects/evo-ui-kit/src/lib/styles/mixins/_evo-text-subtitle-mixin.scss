@@ -1,14 +1,10 @@
 @use "sass:list";
+@import 'media-mixins';
+@import "evo-text-mobile-subtitle-mixin";
 
 $evo-text-subtitle-styles: s1, s2;
 
-@mixin evo-text-subtitle($style) {
-    @if not list.index($evo-text-subtitle-styles, $style) {
-        @error "#{$style} is not a valid caption style. Use one of #{$evo-text-subtitle-styles}";
-    }
-
-    font-family: var(--evo-font);
-    font-style: normal;
+@mixin _inner-evo-text-subtitle($style) {
     font-size: 18px;
     line-height: 26px;
 
@@ -16,5 +12,25 @@ $evo-text-subtitle-styles: s1, s2;
         font-weight: 500;
     } @else if $style == s2 {
         font-weight: 700;
+    }
+}
+
+@mixin evo-text-subtitle($style, $autoMobile: true) {
+    @if not list.index($evo-text-subtitle-styles, $style) {
+        @error "#{$style} is not a valid subtitle style. Use one of #{$evo-text-subtitle-styles}";
+    }
+
+    font-family: var(--evo-font);
+    font-style: normal;
+
+    @if $autoMobile {
+        @include evo-text-mobile-subtitle($style);
+
+        @include media-tablet {
+            @include _inner-evo-text-subtitle($style);
+
+        }
+    } @else {
+        @include _inner-evo-text-subtitle($style);
     }
 }

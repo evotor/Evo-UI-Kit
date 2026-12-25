@@ -1,4 +1,5 @@
 @use "sass:list";
+@import "evo-text-paragraph-mixin";
 
 $evo-field-typo-styles: label, placeholder, placeholder-bold, hint, error;
 
@@ -7,29 +8,11 @@ $evo-field-typo-styles: label, placeholder, placeholder-bold, hint, error;
         @error "#{$style} is not a valid field typo style. Use one of #{$evo-field-typo-styles}";
     }
 
-    font-family: var(--evo-font);
-    font-style: normal;
-    letter-spacing: 0.3px;
-
-    @if $style == label {
-        font-size: 14px;
-        line-height: 22px;
-        font-weight: 500;
+    @if $style == label or $style == hint or $style == error {
+        @include evo-text-paragraph(p1);
     } @else if $style == placeholder {
-        font-size: 16px;
-        line-height: 24px;
-        font-weight: 500;
+        @include evo-text-paragraph(p5);
     } @else if $style == placeholder-bold {
-        font-size: 16px;
-        line-height: 24px;
-        font-weight: 700;
-    } @else if $style == hint {
-        font-size: 14px;
-        line-height: 22px;
-        font-weight: 500;
-    } @else if $style == error {
-        font-size: 14px;
-        line-height: 22px;
-        font-weight: 500;
+        @include evo-text-paragraph(p6);
     }
 }
