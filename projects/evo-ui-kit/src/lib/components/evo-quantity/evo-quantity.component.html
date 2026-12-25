@@ -17,6 +17,7 @@
                     *ngIf="control.value > min || !isDeletable"
                     type="button"
                     class="evo-quantity__control"
+                    aria-label="Уменьшить количество"
                     [disabled]="control.value <= min || control.disabled"
                     (click)="onChangeValueByStepClick(-1 * step)"
                 >
@@ -26,6 +27,7 @@
                     *ngIf="isDeletable && control.value <= min"
                     type="button"
                     class="evo-quantity__control"
+                    aria-label="Удалить"
                     [disabled]="control.disabled"
                     (click)="onDeleteBtnClick()"
                 >
@@ -37,6 +39,7 @@
             #inputElement
             type="number"
             class="evo-quantity__field"
+            aria-label="Количество"
             [class.evo-quantity__field_error]="control.invalid"
             [class.evo-quantity__field_disabled]="control.disabled"
             [readonly]="!isInputAllowed || control.disabled"
@@ -51,6 +54,7 @@
                 *ngIf="mode === InputMode.PER_BUTTONS"
                 type="button"
                 class="evo-quantity__control"
+                aria-label="Увеличить количество"
                 [disabled]="control.value >= max || control.disabled"
                 (click)="onChangeValueByStepClick(step)"
             >
@@ -61,6 +65,7 @@
                 *ngIf="mode === InputMode.MANUAL"
                 type="button"
                 class="evo-quantity__control"
+                aria-label="Подтвердить количество"
                 [disabled]="control.disabled"
                 (mousedown)="$event.preventDefault()"
                 (click)="finishManualMode('confirm')"

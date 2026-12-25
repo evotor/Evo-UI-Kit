@@ -84,6 +84,30 @@ describe('EvoQuantityComponent', () => {
         });
     });
 
+    describe('accessibility', () => {
+        it('should provide accessible names for controls', () => {
+            component.writeValue(5);
+            fixture.detectChanges();
+
+            const input = fixture.debugElement.query(By.css(INPUT_SELECTOR));
+            expect(input.nativeElement.getAttribute('aria-label')).toBe('Количество');
+            expect(fixture.debugElement.query(By.css('button[aria-label="Уменьшить количество"]'))).toBeTruthy();
+            expect(fixture.debugElement.query(By.css('button[aria-label="Увеличить количество"]'))).toBeTruthy();
+
+            component.isDeletable = true;
+            component.min = 1;
+            component.writeValue(1);
+            fixture.detectChanges();
+            expect(fixture.debugElement.query(By.css('button[aria-label="Удалить"]'))).toBeTruthy();
+
+            component.isInputAllowed = true;
+            fixture.detectChanges();
+            input.nativeElement.focus();
+            fixture.detectChanges();
+            expect(fixture.debugElement.query(By.css('button[aria-label="Подтвердить количество"]'))).toBeTruthy();
+        });
+    });
+
     describe('size', () => {
         it('should have normal size by default', () => {
             expect(component.size).toBe('normal');
