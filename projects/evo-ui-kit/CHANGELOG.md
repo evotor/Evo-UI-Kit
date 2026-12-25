@@ -1,3 +1,35 @@
+# [6.28.0](https://github.com/evotor/Evo-UI-Kit/compare/v6.27.0...v6.28.0) (2026-12-25)
+
+
+### Bug Fixes
+
+* **basics:** fix story ([63d7aee](https://github.com/evotor/Evo-UI-Kit/commit/63d7aeecd7936319c012ddcefd0bd7b6063629f3))
+* **evo-button:** add var letter-spacing ([b3ea335](https://github.com/evotor/Evo-UI-Kit/commit/b3ea3353530a0be17daf55bd3308676d9010e85d))
+* **evo-button:** clear code ([ff4850a](https://github.com/evotor/Evo-UI-Kit/commit/ff4850a8c3e9af188b5774d61b64ede8e42e3ab2))
+* **evo-button:** correct font weight ([e82d079](https://github.com/evotor/Evo-UI-Kit/commit/e82d0798543d69ee6970ecf3dbed9779377cf8e5))
+* **evo-button:** custom btn letter-spacing ([952e063](https://github.com/evotor/Evo-UI-Kit/commit/952e063e1233eb5c4c01b936b9c57d6a67dfdb27))
+* **evo-input:** correct font styles ([7857f1b](https://github.com/evotor/Evo-UI-Kit/commit/7857f1bfea8bc0abac4f5b49cf8d038b4deb8e4a))
+* **evo-input:** inherit letter spacing in field ([b500ae9](https://github.com/evotor/Evo-UI-Kit/commit/b500ae9ba77d586500526758faca9fc866c80120))
+* **evo-link:** update style ([a2d5962](https://github.com/evotor/Evo-UI-Kit/commit/a2d5962b01c190f3c0b879f68cf7e445af2e64e6))
+* **evo-quantity:** add accessible labels for controls ([c21abed](https://github.com/evotor/Evo-UI-Kit/commit/c21abedc5ef4540084c929f19f4e18b6f17dfafc))
+* **evo-quantity:** clear story tmpl ([09dd356](https://github.com/evotor/Evo-UI-Kit/commit/09dd356116f8007c137644aef28a3647d4300795))
+* **evo-quantity:** handle manual edits and form updates correctly ([99cbdc0](https://github.com/evotor/Evo-UI-Kit/commit/99cbdc08f9e0ba80e4dd25c2d58baf4ce1372307))
+* **evo-text-subtitle:** style correction ([39d8cc5](https://github.com/evotor/Evo-UI-Kit/commit/39d8cc5c82b4a3b6ad9024432fbb973eeb567763))
+* **mixins:** import evo-text-mobile-subtitle-mixin ([55c2b4b](https://github.com/evotor/Evo-UI-Kit/commit/55c2b4bd0dd26a460ca6a9317fe3f07306309538))
+* **stories:** correct evo-quantity controls and typography labels ([19fece8](https://github.com/evotor/Evo-UI-Kit/commit/19fece829eba10c286f521794ccdc093adbcacd4))
+* **typography:** clear code ([baf109e](https://github.com/evotor/Evo-UI-Kit/commit/baf109ec0ebe22e51c612b43d205574e9340aa44))
+
+
+### Features
+
+* **evo-quantity:** add component ([c88ca76](https://github.com/evotor/Evo-UI-Kit/commit/c88ca769868327f2c0aac311c3de50a2993901c5))
+* **evo-quantity:** add component ([9f41291](https://github.com/evotor/Evo-UI-Kit/commit/9f412916ab38a21912213c3c9e7045be1abb5e83))
+* **evo-quantity:** add component ([f7360cc](https://github.com/evotor/Evo-UI-Kit/commit/f7360cc47de30776c65e1d8859515351abb21692))
+* **evo-quantity:** add component ([82c6bc6](https://github.com/evotor/Evo-UI-Kit/commit/82c6bc6c10965e4909f8e0b0bfabae74d27febde))
+* **evo-quantity:** story, correct font ([97a9fda](https://github.com/evotor/Evo-UI-Kit/commit/97a9fda68c1303531faee0abf2b9047ce2895d8a))
+* **typography:** add evo-text-mobile-subtitle ([cadfe1e](https://github.com/evotor/Evo-UI-Kit/commit/cadfe1e9769e20ba6c46add2b95847bb7d27f5b3))
+* **typography:** add side menu mixin ([f23866a](https://github.com/evotor/Evo-UI-Kit/commit/f23866ab78c5d4a04710642ef2143fddc22e6cfc))
+
 # [6.27.0](https://github.com/evotor/Evo-UI-Kit/compare/v6.26.0...v6.27.0) (2026-11-20)
 
 
