@@ -1,6 +1,9 @@
 {
   "$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
   "dest": "../../dist/evo-ui-kit",
+  "assets": [
+    { "glob": "OFL.txt", "input": "src/assets/fonts/manrope", "output": "assets/fonts/manrope" }
+  ],
   "lib": {
     "entryFile": "src/public_api.ts",
     "cssUrl": "inline"
