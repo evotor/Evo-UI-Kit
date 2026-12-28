@@ -1,3 +1,10 @@
+## [6.28.1](https://github.com/evotor/Evo-UI-Kit/compare/v6.28.0...v6.28.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **typography:** use em for letter spacing in mixins and tabs ([a5d24f8](https://github.com/evotor/Evo-UI-Kit/commit/a5d24f82d528fccbefc2d5a9aa6a5220a399971c))
+
 # [6.28.0](https://github.com/evotor/Evo-UI-Kit/compare/v6.27.0...v6.28.0) (2026-12-25)
 
 
