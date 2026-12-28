@@ -12,6 +12,7 @@ $tabs-height-small: 32px;
     color: $color-text;
     font-weight: 600;
     font-size: 14px;
+    letter-spacing: 0.02em;
     white-space: nowrap;
     text-transform: uppercase;
     text-decoration: none;
@@ -33,6 +34,7 @@ $tabs-height-small: 32px;
         padding: 6px 8px;
         font-weight: 400;
         font-size: 12px;
+        letter-spacing: inherit;
         text-transform: none;
     }
 }
