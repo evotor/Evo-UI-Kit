@@ -9,7 +9,7 @@ $evo-text-paragraph-styles: p1, p2, p3, p4, p5, p6;
 
     font-family: var(--evo-font);
     font-style: normal;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.02em;
 
     @if $style == p1 {
         font-size: 14px;
